@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Member {
+  id                  String   @id @default(cuid())
+  first_name          String
+  last_name           String
+  national_id         String   @unique
+  phone               String
+  email               String?
+  sacco_type          String   @default("deposit")
+  county              String   @default("Nairobi")
+  shares_balance      Float    @default(0)
+  active_loans        Int      @default(0)
+  member_since        DateTime @default(now())
+  sacco_tenure_months Int      @default(0)
+  kyc_status          String   @default("pending")
+  risk_score          Float    @default(0)
+  risk_tier           String   @default("LOW")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  loans               LoanApplication[]
+  alerts              MonitoringAlert[]
+}
+
+model LoanApplication {
+  id                    String   @id @default(cuid())
+  member_id             String
+  member                Member   @relation(fields: [member_id], references: [id])
+  amount_requested      Float
+  purpose               String
+  status                String   @default("PENDING")
+  risk_score            Float    @default(0)
+  risk_tier             String   @default("LOW")
+  probability_of_default Float   @default(0)
+  recommended_amount    Float?
+  recommended_tenure    Int?
+  recommended_rate      Float?
+  decision_latency_ms   Int?
+  disbursement_status   String?
+  county                String   @default("Nairobi")
+  applied_at            DateTime @default(now())
+  decided_at            DateTime?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model MonitoringAlert {
+  id                String   @id @default(cuid())
+  loan_id           String
+  member_id         String
+  member            Member   @relation(fields: [member_id], references: [id])
+  member_name       String
+  tier              String   @default("yellow")
+  type              String
+  description       String
+  auto_action_taken String   @default("")
+  triggered_at      DateTime @default(now())
+  resolved          Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  timestamp  DateTime @default(now())
+  agent      String
+  action     String
+  member_id  String
+  decision   String
+  details    String?
+  createdAt  DateTime @default(now())
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  password_hash String
+  name          String
+  role          String   @default("loan_officer")
+  sacco_code    String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
