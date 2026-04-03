@@ -125,7 +125,7 @@ function RiskArcGauge({ score }: { score: number }) {
             cy="80"
             r={radius}
             fill="none"
-            stroke="#F3F4F6"
+            stroke="#F8F7F2"
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={`${arcLength} ${gapLength}`}
@@ -193,11 +193,11 @@ function SectionTitle({
   return (
     <div className="flex items-center gap-2 mt-6 mb-3 first:mt-0">
       {Icon && (
-        <div className="w-7 h-7 rounded-lg bg-[#F3F4F6] flex items-center justify-center">
+        <div className="w-7 h-7 rounded-lg bg-[#F8F7F2] flex items-center justify-center">
           <Icon className="w-4 h-4 text-[#6B7280]" />
         </div>
       )}
-      <h3 className="text-[14px] font-semibold text-[#111827]">{children}</h3>
+      <h3 className="text-[14px] font-semibold text-[#1A1A1A]">{children}</h3>
     </div>
   );
 }
@@ -260,8 +260,8 @@ function SignalBox({
 }) {
   const displayValue = typeof value === "number" ? value.toString() : value;
   return (
-    <div className="rounded-xl bg-[#F3F4F6] p-3 flex flex-col items-center gap-1">
-      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+    <div className="rounded-xl bg-[#F8F7F2] p-3 flex flex-col items-center gap-1">
+      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#999999]">
         {label}
       </span>
       <span
@@ -336,7 +336,7 @@ export function LoanDrawer({ open, onClose, loan }: LoanDrawerProps) {
       <Drawer open={open} onClose={onClose} width="520px">
         <div className="flex flex-col">
           {/* ── 1. Member Header — gradient strip ── */}
-          <div className="-mx-6 -mt-4 p-5 bg-gradient-to-r from-[#3B82F6] to-[#1E40AF] rounded-none">
+          <div className="-mx-6 -mt-4 p-5 bg-gradient-to-r from-[#1A2340] to-[#243052] rounded-none">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 border border-white/20">
                 <span className="text-[15px] font-semibold text-white">
@@ -347,19 +347,19 @@ export function LoanDrawer({ open, onClose, loan }: LoanDrawerProps) {
                 <h3 className="text-[16px] font-semibold text-white">
                   {member.first_name} {member.last_name}
                 </h3>
-                <p className="text-[12px] text-blue-200 mt-0.5">
+                <p className="text-[12px] text-[#E5E2D9] mt-0.5">
                   {member.id} · {member.phone}
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-4 mt-3 pt-3 border-t border-white/15">
               <div className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-blue-200" />
-                <span className="text-[12px] text-blue-100">{loan.county}</span>
+                <MapPin className="w-3.5 h-3.5 text-[#E5E2D9]" />
+                <span className="text-[12px] text-[#E5E7EB]">{loan.county}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-blue-200" />
-                <span className="text-[12px] text-blue-100">
+                <Calendar className="w-3.5 h-3.5 text-[#E5E2D9]" />
+                <span className="text-[12px] text-[#E5E7EB]">
                   Since {formatDate(member.member_since)}
                 </span>
               </div>
@@ -445,27 +445,27 @@ export function LoanDrawer({ open, onClose, loan }: LoanDrawerProps) {
                   {/* AI Recommendations mini-grid */}
                   {loan.recommended_amount > 0 && (
                     <div className="mt-4 w-full grid grid-cols-3 gap-3">
-                      <div className="rounded-xl bg-[#F3F4F6] p-3 flex flex-col items-center gap-0.5">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                      <div className="rounded-xl bg-[#F8F7F2] p-3 flex flex-col items-center gap-0.5">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#999999]">
                           Amount
                         </span>
-                        <span className="text-[14px] font-bold text-[#111827]">
+                        <span className="text-[14px] font-bold text-[#1A1A1A]">
                           {formatMoney(loan.recommended_amount)}
                         </span>
                       </div>
-                      <div className="rounded-xl bg-[#F3F4F6] p-3 flex flex-col items-center gap-0.5">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                      <div className="rounded-xl bg-[#F8F7F2] p-3 flex flex-col items-center gap-0.5">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#999999]">
                           Tenure
                         </span>
-                        <span className="text-[14px] font-bold text-[#111827]">
+                        <span className="text-[14px] font-bold text-[#1A1A1A]">
                           {loan.recommended_tenure}mo
                         </span>
                       </div>
-                      <div className="rounded-xl bg-[#F3F4F6] p-3 flex flex-col items-center gap-0.5">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                      <div className="rounded-xl bg-[#F8F7F2] p-3 flex flex-col items-center gap-0.5">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#999999]">
                           Rate
                         </span>
-                        <span className="text-[14px] font-bold text-[#111827]">
+                        <span className="text-[14px] font-bold text-[#1A1A1A]">
                           {loan.recommended_rate}%
                         </span>
                       </div>
@@ -623,7 +623,7 @@ export function LoanDrawer({ open, onClose, loan }: LoanDrawerProps) {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setConfirmAction("approve")}
-                className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold bg-[#3B82F6] text-white hover:bg-[#2563EB] shadow-sm shadow-blue-500/20 transition-colors"
+                className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold bg-[#1A2340] text-white hover:bg-[#243052] shadow-sm shadow-[#1A2340]/20 transition-colors"
               >
                 <Check className="w-4 h-4" />
                 Approve

@@ -285,3 +285,92 @@ Stage Summary:
 - White cards with rounded-2xl, subtle shadows, colored icon backgrounds
 - Vibrant color-coded badges (green/amber/red/blue/purple) with matching light bg
 - All 8 routes verified 200 OK, ESLint clean
+
+---
+Task ID: 15
+Agent: Super Z (Main)
+Task: Rebuild Login page as split-screen SACCO login with warm community design
+
+Work Log:
+- Completely rewrote src/app/login/page.tsx with split-screen 50/50 layout (grid lg:grid-cols-2)
+- Generated community-savings.jpg image via AI for overlapping member photos
+- LEFT PANEL (bg-[#1A2340], hidden on mobile via lg:flex):
+  - Centered content with Shield icon + "Fortune SACCO" logo in white
+  - Large quote: "Your savings. Your future. Your community." (text-2xl lg:text-3xl)
+  - Three overlapping circular member photos (w-20/w-24/w-20, -ml-3, border-[#243052])
+  - Trust line: "Trusted by 12,400+ members across East Africa"
+  - 5 decorative dots (orange/green) with absolute positioning and opacity 20-40%
+- RIGHT PANEL (bg-[#F8F7F2]):
+  - "Welcome Back" headline + subtext
+  - Member ID/Phone input with User icon prefix
+  - Password input with Lock icon prefix + Eye/EyeOff toggle
+  - Remember me checkbox + Forgot PIN link row
+  - Primary "Login to Dashboard" button with Loader2 spinner loading state
+  - "— or —" divider
+  - Secondary "Login with OTP" button with Phone icon
+  - "Not a member? Join Now →" link
+  - AI-powered note with Sparkles icon
+- Login navigates to /dashboard via router.push
+- No sidebar on this page
+- ESLint clean, dev server returns 200
+
+Stage Summary:
+- Production-quality split-screen login page with warm SACCO community design
+- Navy left panel with brand identity, community photos, and decorative elements
+- Clean right panel with all login form fields, OTP option, and AI branding
+- Responsive: left panel hidden on mobile, right panel full-width
+- All design tokens match SACCO system (#1A2340 navy, #E8A020 orange, #2ECC71 green, #F8F7F2 bg)
+
+---
+Task ID: 16
+Agent: Super Z (Main)
+Task: Build complete SACCO Landing Page at root route (/)
+
+Work Log:
+- Completely rewrote src/app/page.tsx as a standalone public landing page (no sidebar)
+- Built 8 sections:
+  1. NAVIGATION BAR: Sticky navbar with transparent→white scroll detection, logo (Shield + "Fortune SACCO"), 6 nav links, Login/Join Now buttons, mobile hamburger with slide-out drawer
+  2. HERO SECTION: Two-column grid with left content (orange label, bold headline with SVG underline, subtext, 2 CTA buttons, AI Eligibility Widget with income input + estimate result) and right column (community-hero.jpg in rounded-2xl with Africa silhouette overlay, 7 decorative colored dots, 2 floating stat badges)
+  3. LIVE TICKER BAR: Dark navy bar with scrolling ticker-slide animation showing 4 community activity items
+  4. STATS BAR: 4 metrics (12,400+ Members, KES 240M Loans, KES 89M Savings, 97.3% Repayment) in centered grid with subtle dividers
+  5. WHO WE ARE SECTION: Orange label, headline, subtext, 4 landing-cards (Free Access/Globe, Locals For Locals/Users, Real Impact/TrendingUp, Safety Net/Shield) with colored icon backgrounds
+  6. ABOUT US SECTION: White bg, left column with 3 overlapping circular images (border-4, shadow-lg) + dashed decorative circle, right column with label/headline/body text, 3 checkmark highlights, Learn More + Watch Video buttons
+  7. FOOTER: Navy bg (#1A2340), gradient top border, 4-column grid (Logo+description+social icons, Quick Links, Services, Contact info), bottom bar with copyright + privacy links
+  8. AI CHAT WIDGET: Fixed bottom-right, floating green button with pulse-dot animation, "Ask SACCO AI" label, expandable chat panel with header/messages/input, simulated AI replies
+- Used Next.js Image component for all images, lucide-react icons throughout
+- Used shadcn/ui Button and Input components for interactive elements
+- Applied landing-card class for card hover animations (translateY + shadow)
+- Added decorative dots throughout all sections for warm community feel
+- ESLint clean, dev server returns 200 for /
+
+Stage Summary:
+- Complete production-quality SACCO landing page with 8 fully functional sections
+- Responsive design with mobile drawer navigation
+- Interactive AI loan eligibility widget and AI chat widget
+- Warm community-focused design using SACCO color tokens (#1A2340, #E8A020, #2ECC71, #F8F7F2)
+- Smooth animations: ticker-slide, pulse-dot, ai-float, scroll-based navbar transition
+
+---
+Task ID: 17
+Agent: Super Z (Main)
+Task: Restructure routes — move dashboard to /dashboard, update design system to warm community style
+
+Work Log:
+- Generated 4 AI images for landing page: community-hero.jpg, community-photos.jpg, community-savings.jpg, africa-silhouette.png
+- Updated globals.css with new SACCO community color tokens: bg #F8F7F2, navy #1A2340, orange #E8A020, green #2ECC71
+- Created /dashboard/ directory structure and copied all internal pages
+- Created dashboard/layout.tsx with Sidebar + MobileNav + QueryProvider wrapper
+- Updated Sidebar navItems to /dashboard/* prefix
+- Added Landing (→/) and Login (→/login) links in sidebar
+- Updated sidebar colors: bg #1A2340 (navy), active state #E8A020 (orange)
+- Updated Topbar colors to match warm design system
+- Stripped Sidebar/MobileNav from all 7 dashboard pages (now in layout)
+- Updated all color references: #F3F4F6→#F8F7F2, #3B82F6→#1A2340/#E8A020
+- Updated LoanDrawer gradient to navy scheme
+- Fixed all internal links: /members→/dashboard/members, etc.
+
+Stage Summary:
+- 9 routes all returning 200 OK, ESLint clean
+- Route structure: / (landing), /login, /dashboard/* (7 internal pages)
+- Unified warm design: cream bg, navy primary, orange/green accents
+- Dashboard layout wrapper provides sidebar automatically to all /dashboard/* pages

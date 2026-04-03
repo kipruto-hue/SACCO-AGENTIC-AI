@@ -1,153 +1,220 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Mail, Lock, ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import {
+  Shield,
+  User,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  Sparkles,
+  Phone,
+  Loader2,
+} from "lucide-react";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
+  const router = useRouter();
+  const [memberId, setMemberId] = useState("");
   const [password, setPassword] = useState("");
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>(
-    {}
-  );
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  function validate(): boolean {
-    const newErrors: { email?: string; password?: string } = {};
-
-    if (!email.trim()) {
-      newErrors.email = "Email address is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = "Please enter a valid email address";
-    }
-
-    if (!password.trim()) {
-      newErrors.password = "Password is required";
-    } else if (password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  }
-
-  function handleSubmit(e: React.FormEvent) {
+  function handleLogin(e: React.FormEvent) {
     e.preventDefault();
-    if (!validate()) return;
-
-    setIsSubmitting(true);
-    console.log("Login attempt:", { email });
-    // Simulate login
+    setIsLoading(true);
+    // Simulate login delay
     setTimeout(() => {
-      setIsSubmitting(false);
+      setIsLoading(false);
+      router.push("/dashboard");
     }, 1500);
   }
 
   return (
-    <div className="min-h-screen bg-[#F3F4F6] flex items-center justify-center px-4">
-      <div className="w-full max-w-md sacco-card p-8">
-        {/* ── Logo / Brand ── */}
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#1E40AF] flex items-center justify-center mb-4 shadow-lg shadow-blue-500/25">
-            <Sparkles className="w-7 h-7 text-white" />
+    <div className="min-h-screen grid lg:grid-cols-2">
+      {/* ════════════════════════════════════════════
+          LEFT PANEL — Navy brand panel (hidden on mobile)
+          ════════════════════════════════════════════ */}
+      <div className="hidden lg:flex relative flex-col items-center justify-center p-12 bg-[#1A2340] overflow-hidden">
+        {/* Decorative dots */}
+        <div className="absolute top-16 left-20 w-4 h-4 rounded-full bg-[#E8A020] opacity-20" />
+        <div className="absolute top-32 right-24 w-6 h-6 rounded-full bg-[#2ECC71] opacity-30" />
+        <div className="absolute bottom-40 left-16 w-8 h-8 rounded-full bg-[#2ECC71] opacity-20" />
+        <div className="absolute bottom-24 right-32 w-3 h-3 rounded-full bg-[#E8A020] opacity-40" />
+        <div className="absolute top-1/2 left-12 w-5 h-5 rounded-full bg-[#E8A020] opacity-25" />
+
+        {/* Logo */}
+        <div className="flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-xl bg-[#E8A020] flex items-center justify-center">
+            <Shield className="w-5 h-5 text-white" />
           </div>
-          <h1 className="text-xl font-semibold text-[#111827]">
-            SACCO AI
-          </h1>
-          <p className="text-[13px] text-[#9CA3AF] mt-0.5">
-            Fortune SACCO
-          </p>
+          <span className="text-xl font-bold text-white">Fortune SACCO</span>
         </div>
 
-        {/* ── Form ── */}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          {/* Email */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="email" className="sacco-label">
-              Email address
-            </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                id="email"
-                type="email"
-                placeholder="jane@fortunesacco.co.ke"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (errors.email) {
-                    setErrors((prev) => ({ ...prev, email: undefined }));
-                  }
-                }}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-11 pr-4 h-11 text-[14px] text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-shadow"
-              />
+        {/* Quote */}
+        <p className="mt-8 text-center text-2xl lg:text-3xl font-bold leading-tight text-white max-w-sm">
+          Your savings. Your future. Your community.
+        </p>
+
+        {/* Overlapping member photos */}
+        <div className="flex items-center mt-8">
+          <div className="w-20 h-20 rounded-full border-2 border-[#243052] overflow-hidden relative z-10 shrink-0">
+            <Image
+              src="/images/community-savings.jpg"
+              alt="SACCO member"
+              fill
+              className="object-cover"
+              sizes="80px"
+            />
+          </div>
+          <div className="w-24 h-24 rounded-full border-2 border-[#243052] overflow-hidden -ml-3 relative z-20 shrink-0">
+            <Image
+              src="/images/community-savings.jpg"
+              alt="SACCO member"
+              fill
+              className="object-cover"
+              sizes="96px"
+            />
+          </div>
+          <div className="w-20 h-20 rounded-full border-2 border-[#243052] overflow-hidden -ml-3 relative z-30 shrink-0">
+            <Image
+              src="/images/community-savings.jpg"
+              alt="SACCO member"
+              fill
+              className="object-cover"
+              sizes="80px"
+            />
+          </div>
+        </div>
+
+        {/* Trust line */}
+        <p className="text-sm text-gray-400 mt-8">
+          Trusted by 12,400+ members across East Africa
+        </p>
+      </div>
+
+      {/* ════════════════════════════════════════════
+          RIGHT PANEL — Login form
+          ════════════════════════════════════════════ */}
+      <div className="flex items-center justify-center p-8 bg-[#F8F7F2]">
+        <div className="max-w-md mx-auto w-full">
+          {/* Headline */}
+          <h1 className="text-3xl font-bold text-[#1A2340]">Welcome Back</h1>
+          <p className="text-[#666666] mt-2">
+            Login to manage your savings, loans, and investments
+          </p>
+
+          {/* Form */}
+          <form onSubmit={handleLogin} className="mt-8 space-y-4">
+            {/* Member ID / Phone */}
+            <div>
+              <div className="relative">
+                <User className="w-4 h-4 text-[#999999] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  placeholder="Member ID or Phone Number"
+                  value={memberId}
+                  onChange={(e) => setMemberId(e.target.value)}
+                  className="w-full bg-white rounded-xl border border-[#E5E2D9] h-12 px-4 pl-11 text-[14px] text-[#1A1A1A] placeholder:text-[#999999] focus:outline-none focus:border-[#E8A020] focus:ring-1 focus:ring-[#E8A020] transition-colors"
+                />
+              </div>
             </div>
-            {errors.email && (
-              <p className="text-[12px] text-red-500 mt-0.5">
-                {errors.email}
-              </p>
-            )}
+
+            {/* Password */}
+            <div>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-[#999999] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full bg-white rounded-xl border border-[#E5E2D9] h-12 px-4 pl-11 pr-11 text-[14px] text-[#1A1A1A] placeholder:text-[#999999] focus:outline-none focus:border-[#E8A020] focus:ring-1 focus:ring-[#E8A020] transition-colors"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#999999] hover:text-[#666666] transition-colors cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Remember me + Forgot PIN */}
+            <div className="flex items-center justify-between">
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-4 h-4 rounded border-[#E5E2D9] accent-[#1A2340] cursor-pointer"
+                />
+                <span className="text-[14px] text-[#666666]">Remember me</span>
+              </label>
+              <button
+                type="button"
+                className="text-[14px] text-[#E8A020] font-medium hover:underline cursor-pointer transition-colors"
+              >
+                Forgot PIN?
+              </button>
+            </div>
+
+            {/* Primary Login Button */}
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full flex items-center justify-center gap-2 bg-[#1A2340] text-white rounded-xl h-12 font-medium shadow-lg shadow-[#1A2340]/20 hover:bg-[#243052] disabled:opacity-60 cursor-pointer transition-colors"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Logging in...</span>
+                </>
+              ) : (
+                <>
+                  <span>Login to Dashboard</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </form>
+
+          {/* Divider */}
+          <div className="flex items-center gap-4 my-6">
+            <div className="flex-1 h-px bg-[#E5E2D9]" />
+            <span className="text-[#999999] text-sm">or</span>
+            <div className="flex-1 h-px bg-[#E5E2D9]" />
           </div>
 
-          {/* Password */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="password" className="sacco-label">
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                id="password"
-                type="password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  if (errors.password) {
-                    setErrors((prev) => ({ ...prev, password: undefined }));
-                  }
-                }}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-11 pr-4 h-11 text-[14px] text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-shadow"
-              />
-            </div>
-            {errors.password && (
-              <p className="text-[12px] text-red-500 mt-0.5">
-                {errors.password}
-              </p>
-            )}
-          </div>
-
-          {/* Sign In Button */}
+          {/* OTP Login Button */}
           <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2 h-11 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] text-white text-[14px] font-medium rounded-xl shadow-lg shadow-blue-500/25 hover:from-[#2563EB] hover:to-[#1D4ED8] disabled:opacity-60 cursor-pointer transition-all duration-200"
+            type="button"
+            className="w-full flex items-center justify-center gap-2 border border-[#E5E2D9] bg-white rounded-xl h-12 font-medium text-[#1A2340] hover:bg-[#F8F7F2] cursor-pointer transition-colors"
           >
-            {isSubmitting ? (
-              <span>Signing in...</span>
-            ) : (
-              <>
-                <span>Sign In</span>
-                <ArrowRight className="w-4 h-4" />
-              </>
-            )}
+            <Phone className="w-4 h-4 text-[#666666]" />
+            <span>Login with OTP</span>
           </button>
 
-          {/* Forgot Password */}
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={() => console.log("Navigate to forgot password")}
-              className="text-[13px] font-medium text-blue-500 hover:text-blue-600 hover:underline cursor-pointer transition-colors"
-            >
-              Forgot password?
-            </button>
-          </div>
-        </form>
+          {/* Join now */}
+          <p className="text-center mt-6 text-[#666666] text-[14px]">
+            Not a member?{" "}
+            <span className="text-[#E8A020] font-medium cursor-pointer hover:underline">
+              Join Now &rarr;
+            </span>
+          </p>
 
-        {/* ── Footer ── */}
-        <div className="mt-8 pt-6 border-t border-gray-100 text-center">
-          <p className="sacco-caption">
-            &copy; 2026 Fortune SACCO &middot; Powered by SACCO AI
+          {/* AI Powered note */}
+          <p className="flex items-center justify-center gap-1.5 text-xs text-[#999999] text-center mt-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Powered by SACCO AI — Smart financial assistance at your fingertips</span>
           </p>
         </div>
       </div>
