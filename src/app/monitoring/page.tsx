@@ -15,45 +15,39 @@ import {
   Droplets,
 } from "lucide-react";
 
-// ─── Tier border colors ───
+// ─── Tier styles ───
 const tierBorderColors: Record<MonitoringAlert["tier"], string> = {
-  yellow: "#E5C54D",
-  orange: "#E59A4D",
-  red: "#A32D2D",
+  yellow: "#F59E0B",
+  orange: "#F97316",
+  red: "#EF4444",
 };
 
 const tierDotColors: Record<MonitoringAlert["tier"], string> = {
-  yellow: "bg-[#E5C54D]",
-  orange: "bg-[#E59A4D]",
-  red: "bg-[#A32D2D]",
+  yellow: "bg-amber-500",
+  orange: "bg-orange-500",
+  red: "bg-red-500",
 };
 
 const tierBadgeStyles: Record<MonitoringAlert["tier"], { color: string; bg: string }> = {
-  yellow: { color: "var(--color-sacco-amber)", bg: "var(--color-sacco-amber-light)" },
-  orange: { color: "var(--color-sacco-amber)", bg: "var(--color-sacco-amber-light)" },
-  red: { color: "var(--color-sacco-red)", bg: "var(--color-sacco-red-light)" },
-};
-
-const tierIconColors: Record<MonitoringAlert["tier"], string> = {
-  yellow: "var(--color-sacco-amber)",
-  orange: "var(--color-sacco-amber)",
-  red: "var(--color-sacco-red)",
+  yellow: { color: "text-amber-600", bg: "bg-amber-50" },
+  orange: { color: "text-orange-600", bg: "bg-orange-50" },
+  red: { color: "text-red-600", bg: "bg-red-50" },
 };
 
 // ─── Filter type ───
 type AlertFilter = "all" | "yellow" | "orange" | "red";
 
-// ─── Risk level classification for county weather ───
+// ─── Risk level classification ───
 function getRiskLevel(riskIndex: number): "low" | "medium" | "high" {
   if (riskIndex < 0.3) return "low";
   if (riskIndex <= 0.6) return "medium";
   return "high";
 }
 
-const riskLevelStyles: Record<string, { bg: string; text: string; border: string }> = {
-  low: { bg: "bg-[var(--color-sacco-green-light)]", text: "text-[var(--color-sacco-green)]", border: "border-[var(--color-sacco-green)]" },
-  medium: { bg: "bg-[var(--color-sacco-amber-light)]", text: "text-[var(--color-sacco-amber)]", border: "border-[var(--color-sacco-amber)]" },
-  high: { bg: "bg-[var(--color-sacco-red-light)]", text: "text-[var(--color-sacco-red)]", border: "border-[var(--color-sacco-red)]" },
+const riskLevelStyles: Record<string, { bg: string; text: string }> = {
+  low: { bg: "bg-green-50", text: "text-green-600" },
+  medium: { bg: "bg-amber-50", text: "text-amber-600" },
+  high: { bg: "bg-red-50", text: "text-red-600" },
 };
 
 const riskLevelLabels: Record<string, string> = {
@@ -101,117 +95,112 @@ export default function MonitoringPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--color-sacco-bg)]">
+    <div className="min-h-screen bg-[#F3F4F6]">
       <Sidebar />
       <MobileNav />
-      <main className="md:ml-[220px] pb-20 md:pb-0">
+      <main className="md:ml-[240px] pb-20 md:pb-6">
         <div className="p-6">
           <Topbar title="Monitoring" />
 
-          {/* ── Section 1: Alert Summary ── */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-            {/* Yellow Alerts Card */}
-            <div className="bg-white rounded-xl p-4 border border-[rgba(0,0,0,0.10)]">
+          {/* ── Section 1: Alert Summary Cards ────────────────────── */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-6">
+            {/* Yellow Alerts */}
+            <div className="sacco-card p-5">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="sacco-label mb-1">Yellow Alerts</p>
-                  <p className="text-2xl font-semibold" style={{ color: "var(--color-sacco-amber)" }}>
+                  <p className="text-[32px] font-semibold text-amber-500 tracking-tight">
                     {yellowCount}
                   </p>
                 </div>
-                <div className="w-10 h-10 rounded-lg bg-[var(--color-sacco-amber-light)] flex items-center justify-center">
-                  <AlertTriangle className="w-5 h-5" style={{ color: "var(--color-sacco-amber)" }} />
+                <div className="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center">
+                  <AlertTriangle className="w-5 h-5 text-amber-500" />
                 </div>
               </div>
-              <p className="sacco-caption mt-2">
-                Low risk — monitoring
-              </p>
+              <p className="sacco-caption mt-2">Low risk — monitoring</p>
             </div>
 
-            {/* Orange Alerts Card */}
-            <div className="bg-white rounded-xl p-4 border border-[rgba(0,0,0,0.10)]">
+            {/* Orange Alerts */}
+            <div className="sacco-card p-5">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="sacco-label mb-1">Orange Alerts</p>
-                  <p className="text-2xl font-semibold" style={{ color: "var(--color-sacco-amber)" }}>
+                  <p className="text-[32px] font-semibold text-orange-500 tracking-tight">
                     {orangeCount}
                   </p>
                 </div>
-                <div className="w-10 h-10 rounded-lg bg-[var(--color-sacco-amber-light)] flex items-center justify-center">
-                  <AlertTriangle className="w-5 h-5" style={{ color: "var(--color-sacco-amber)" }} />
+                <div className="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center">
+                  <AlertTriangle className="w-5 h-5 text-orange-500" />
                 </div>
               </div>
-              <p className="sacco-caption mt-2">
-                Medium risk — attention needed
-              </p>
+              <p className="sacco-caption mt-2">Medium risk — attention needed</p>
             </div>
 
-            {/* Red Alerts Card */}
-            <div className="bg-white rounded-xl p-4 border border-[rgba(0,0,0,0.10)]">
+            {/* Red Alerts */}
+            <div className="sacco-card p-5">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="sacco-label mb-1">Red Alerts</p>
-                  <p className="text-2xl font-semibold" style={{ color: "var(--color-sacco-red)" }}>
+                  <p className="text-[32px] font-semibold text-red-500 tracking-tight">
                     {redCount}
                   </p>
                 </div>
-                <div className="w-10 h-10 rounded-lg bg-[var(--color-sacco-red-light)] flex items-center justify-center">
-                  <AlertTriangle className="w-5 h-5" style={{ color: "var(--color-sacco-red)" }} />
+                <div className="w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center">
+                  <AlertTriangle className="w-5 h-5 text-red-500" />
                 </div>
               </div>
-              <p className="sacco-caption mt-2">
-                Critical — immediate action
-              </p>
+              <p className="sacco-caption mt-2">Critical — immediate action</p>
             </div>
           </div>
 
-          {/* ── Section 2: Alert Filters + Section 3: Alert List ── */}
-          <div className="bg-white rounded-xl border border-[rgba(0,0,0,0.10)] mt-6">
-            {/* Filters bar */}
-            <div className="flex items-center gap-2 p-4 pb-3 border-b border-[rgba(0,0,0,0.06)]">
-              <span className="text-sm font-medium text-[var(--color-sacco-text)] mr-2">
-                Alerts
-              </span>
-              {filters.map((filter) => {
-                const isActive = activeFilter === filter.value;
-                const pillColor =
-                  filter.value === "red"
-                    ? isActive
-                      ? "bg-[var(--color-sacco-red-light)] text-[var(--color-sacco-red)]"
-                      : "text-[var(--color-sacco-text-secondary)] hover:bg-[rgba(0,0,0,0.04)]"
-                    : filter.value === "orange" || filter.value === "yellow"
-                      ? isActive
-                        ? "bg-[var(--color-sacco-amber-light)] text-[var(--color-sacco-amber)]"
-                        : "text-[var(--color-sacco-text-secondary)] hover:bg-[rgba(0,0,0,0.04)]"
-                      : isActive
-                        ? "bg-[var(--color-sacco-blue-light)] text-[var(--color-sacco-blue)]"
-                        : "text-[var(--color-sacco-text-secondary)] hover:bg-[rgba(0,0,0,0.04)]";
-
-                return (
-                  <button
-                    key={filter.value}
-                    onClick={() => setActiveFilter(filter.value)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors border border-transparent ${pillColor}`}
+          {/* ── Section 2: Filter Pills ───────────────────────────── */}
+          <div className="flex items-center gap-2 mt-6">
+            {filters.map((filter) => {
+              const isActive = activeFilter === filter.value;
+              return (
+                <button
+                  key={filter.value}
+                  onClick={() => setActiveFilter(filter.value)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium transition-all duration-200 ${
+                    isActive
+                      ? "bg-blue-500 text-white shadow-sm"
+                      : "bg-white border border-gray-200 text-[#6B7280] hover:bg-gray-50"
+                  }`}
+                >
+                  {filter.label}
+                  <span
+                    className={`text-[11px] font-semibold px-1.5 py-0.5 rounded-full ${
+                      isActive
+                        ? "bg-white/25"
+                        : "bg-gray-100"
+                    }`}
                   >
-                    {filter.label}
-                    <span
-                      className={`text-[11px] font-medium px-1.5 py-0.5 rounded-full ${
-                        isActive
-                          ? "bg-white/60"
-                          : "bg-[rgba(0,0,0,0.06)]"
-                      }`}
-                    >
-                      {filter.count}
-                    </span>
-                  </button>
-                );
-              })}
+                    {filter.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* ── Section 3: Alert List ─────────────────────────────── */}
+          <div className="sacco-card mt-5 p-5">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h2 className="text-[15px] font-semibold text-[#111827]">
+                  Active Alerts
+                </h2>
+                <p className="sacco-caption mt-0.5">
+                  Unresolved alerts requiring attention
+                </p>
+              </div>
+              <span className="sacco-badge bg-gray-50 text-gray-500">
+                {sortedAlerts.length} alerts
+              </span>
             </div>
 
-            {/* Alert List */}
-            <div className="p-4 flex flex-col gap-3 max-h-[520px] overflow-y-auto sacco-scroll">
+            <div className="flex flex-col gap-3 max-h-[520px] overflow-y-auto sacco-scroll pr-1">
               {sortedAlerts.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 text-[var(--color-sacco-text-caption)]">
+                <div className="flex flex-col items-center justify-center py-12 text-[#9CA3AF]">
                   <AlertTriangle className="w-8 h-8 mb-2 opacity-40" />
                   <p className="text-sm">No alerts in this category</p>
                 </div>
@@ -221,45 +210,42 @@ export default function MonitoringPage() {
                   return (
                     <div
                       key={alert.id}
-                      className="rounded-lg bg-white border border-[rgba(0,0,0,0.10)] p-4"
+                      className="rounded-xl bg-white border border-gray-100 p-4 shadow-sm"
                       style={{
-                        borderLeftWidth: "3px",
+                        borderLeftWidth: "4px",
                         borderLeftColor: tierBorderColors[alert.tier],
+                        borderLeftRadius: "12px",
                       }}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3 flex-1 min-w-0">
                           {/* Colored dot */}
                           <span
-                            className={`inline-block size-2 rounded-full mt-1.5 shrink-0 ${tierDotColors[alert.tier]}`}
+                            className={`inline-block size-2 rounded-full mt-2 shrink-0 ${tierDotColors[alert.tier]}`}
                           />
 
                           {/* Content */}
                           <div className="flex-1 min-w-0">
-                            {/* Member name + badge */}
+                            {/* Member name + type badge */}
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-[14px] font-medium text-[var(--color-sacco-text)]">
+                              <span className="text-[14px] font-medium text-[#111827]">
                                 {alert.member_name}
                               </span>
                               <span
-                                className="sacco-badge"
-                                style={{
-                                  color: badge.color,
-                                  background: badge.bg,
-                                }}
+                                className={`sacco-badge ${badge.bg} ${badge.color}`}
                               >
                                 {alert.type}
                               </span>
                             </div>
 
                             {/* Description */}
-                            <p className="text-[13px] text-[var(--color-sacco-text-secondary)] mt-1 leading-relaxed">
+                            <p className="text-[13px] text-[#6B7280] mt-1.5 leading-relaxed">
                               {alert.description}
                             </p>
 
-                            {/* Auto action taken */}
-                            <p className="text-[12px] text-[var(--color-sacco-text-caption)] mt-1.5 leading-relaxed">
-                              <span className="font-medium text-[var(--color-sacco-text-secondary)]">Action: </span>
+                            {/* Auto action */}
+                            <p className="text-[12px] text-[#9CA3AF] mt-1.5 leading-relaxed">
+                              <span className="font-medium text-[#6B7280]">Action: </span>
                               {alert.auto_action_taken}
                             </p>
 
@@ -272,7 +258,7 @@ export default function MonitoringPage() {
 
                         {/* Review button */}
                         <button
-                          className="shrink-0 text-[13px] font-medium text-[var(--color-sacco-blue)] hover:underline whitespace-nowrap"
+                          className="shrink-0 px-3 py-1.5 text-[12px] font-medium text-blue-500 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors whitespace-nowrap"
                           onClick={() => {
                             console.log("Review alert:", alert.id);
                           }}
@@ -287,36 +273,36 @@ export default function MonitoringPage() {
             </div>
           </div>
 
-          {/* ── Section 4: County Drought Risk Map ── */}
-          <div className="bg-white rounded-xl border border-[rgba(0,0,0,0.10)] mt-6 p-5">
+          {/* ── Section 4: County Drought Risk ────────────────────── */}
+          <div className="sacco-card mt-6 p-6">
             {/* Header */}
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-[var(--color-sacco-blue-light)] flex items-center justify-center">
-                <MapPin className="w-4 h-4 text-[var(--color-sacco-blue)]" />
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
+                <MapPin className="w-5 h-5 text-blue-500" />
               </div>
               <div>
-                <h2 className="text-sm font-medium text-[var(--color-sacco-text)]">
+                <h2 className="text-[15px] font-semibold text-[#111827]">
                   County Drought Risk
                 </h2>
-                <p className="sacco-caption">
+                <p className="sacco-caption mt-0.5">
                   Weather-based agricultural risk assessment
                 </p>
               </div>
             </div>
 
             {/* Legend */}
-            <div className="flex items-center gap-4 mb-4">
+            <div className="flex items-center gap-5 mb-5">
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-sacco-green)]" />
-                <span className="text-[11px] text-[var(--color-sacco-text-caption)]">Low (&lt;0.3)</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
+                <span className="text-[12px] text-[#9CA3AF]">Low (&lt;0.3)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-sacco-amber)]" />
-                <span className="text-[11px] text-[var(--color-sacco-text-caption)]">Medium (0.3–0.6)</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
+                <span className="text-[12px] text-[#9CA3AF]">Medium (0.3–0.6)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-sacco-red)]" />
-                <span className="text-[11px] text-[var(--color-sacco-text-caption)]">High (&gt;0.6)</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
+                <span className="text-[12px] text-[#9CA3AF]">High (&gt;0.6)</span>
               </div>
             </div>
 
@@ -328,29 +314,28 @@ export default function MonitoringPage() {
                 return (
                   <div
                     key={county.county}
-                    className={`rounded-lg p-3 border border-[rgba(0,0,0,0.06)] ${styles.bg}`}
+                    className={`rounded-xl p-3.5 ${styles.bg} border border-transparent`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[13px] font-medium text-[var(--color-sacco-text)]">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[13px] font-medium text-[#111827]">
                         {county.county}
                       </span>
                       <span
-                        className={`sacco-badge ${styles.bg} ${styles.text}`}
-                        style={{ fontSize: "11px", padding: "1px 8px" }}
+                        className={`sacco-badge text-[10px] ${styles.bg} ${styles.text}`}
                       >
                         {riskLevelLabels[level]}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 mt-2">
+                    <div className="flex items-center gap-3">
                       <div className="flex items-center gap-1">
-                        <Cloud className="w-3 h-3 text-[var(--color-sacco-text-caption)]" />
-                        <span className={`text-[12px] font-medium ${styles.text}`}>
+                        <Cloud className="w-3.5 h-3.5 text-[#9CA3AF]" />
+                        <span className={`text-[12px] font-semibold ${styles.text}`}>
                           {county.risk_index.toFixed(2)}
                         </span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <Droplets className="w-3 h-3 text-[var(--color-sacco-text-caption)]" />
-                        <span className="text-[12px] text-[var(--color-sacco-text-secondary)]">
+                        <Droplets className="w-3.5 h-3.5 text-[#9CA3AF]" />
+                        <span className="text-[12px] text-[#6B7280]">
                           {(county.drought_probability * 100).toFixed(0)}%
                         </span>
                       </div>
@@ -361,7 +346,7 @@ export default function MonitoringPage() {
             </div>
 
             {/* Caption */}
-            <p className="sacco-caption mt-4 text-center">
+            <p className="sacco-caption mt-5 text-center">
               Data from KMD + IBM Environmental Suite. Updated daily.
             </p>
           </div>

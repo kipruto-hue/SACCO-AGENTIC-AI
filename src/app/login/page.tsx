@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Shield, Mail, Lock, ArrowRight } from "lucide-react";
-import { formatMoney, formatDate } from "@/lib/mock-data";
+import { Sparkles, Mail, Lock, ArrowRight } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -44,17 +43,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--color-sacco-bg)] flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white rounded-xl border border-[rgba(0,0,0,0.10)] p-8">
+    <div className="min-h-screen bg-[#F3F4F6] flex items-center justify-center px-4">
+      <div className="w-full max-w-md sacco-card p-8">
         {/* ── Logo / Brand ── */}
         <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-[var(--color-sacco-blue)] flex items-center justify-center mb-3">
-            <Shield className="w-6 h-6 text-white" />
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#1E40AF] flex items-center justify-center mb-4 shadow-lg shadow-blue-500/25">
+            <Sparkles className="w-7 h-7 text-white" />
           </div>
-          <h1 className="text-lg font-medium text-[var(--color-sacco-text)]">
+          <h1 className="text-xl font-semibold text-[#111827]">
             SACCO AI
           </h1>
-          <p className="text-[13px] text-[var(--color-sacco-text-caption)]">
+          <p className="text-[13px] text-[#9CA3AF] mt-0.5">
             Fortune SACCO
           </p>
         </div>
@@ -63,14 +62,11 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           {/* Email */}
           <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="email"
-              className="sacco-label"
-            >
+            <label htmlFor="email" className="sacco-label">
               Email address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[var(--color-sacco-text-caption)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Mail className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="email"
                 type="email"
@@ -82,11 +78,11 @@ export default function LoginPage() {
                     setErrors((prev) => ({ ...prev, email: undefined }));
                   }
                 }}
-                className="w-full bg-[var(--color-sacco-bg)] border border-[rgba(0,0,0,0.10)] rounded-lg pl-10 pr-3.5 py-2.5 text-[13px] text-[var(--color-sacco-text)] placeholder:text-[var(--color-sacco-text-caption)] focus:outline-none focus:ring-1 focus:ring-[var(--color-sacco-blue)]"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-11 pr-4 h-11 text-[14px] text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-shadow"
               />
             </div>
             {errors.email && (
-              <p className="text-[12px] text-[var(--color-sacco-red)]">
+              <p className="text-[12px] text-red-500 mt-0.5">
                 {errors.email}
               </p>
             )}
@@ -94,14 +90,11 @@ export default function LoginPage() {
 
           {/* Password */}
           <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="password"
-              className="sacco-label"
-            >
+            <label htmlFor="password" className="sacco-label">
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[var(--color-sacco-text-caption)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Lock className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="password"
                 type="password"
@@ -113,11 +106,11 @@ export default function LoginPage() {
                     setErrors((prev) => ({ ...prev, password: undefined }));
                   }
                 }}
-                className="w-full bg-[var(--color-sacco-bg)] border border-[rgba(0,0,0,0.10)] rounded-lg pl-10 pr-3.5 py-2.5 text-[13px] text-[var(--color-sacco-text)] placeholder:text-[var(--color-sacco-text-caption)] focus:outline-none focus:ring-1 focus:ring-[var(--color-sacco-blue)]"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-11 pr-4 h-11 text-[14px] text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-shadow"
               />
             </div>
             {errors.password && (
-              <p className="text-[12px] text-[var(--color-sacco-red)]">
+              <p className="text-[12px] text-red-500 mt-0.5">
                 {errors.password}
               </p>
             )}
@@ -127,7 +120,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-[var(--color-sacco-blue)] text-white text-[13px] font-medium rounded-lg hover:bg-[var(--color-sacco-blue)] disabled:opacity-60 cursor-pointer transition-opacity"
+            className="w-full flex items-center justify-center gap-2 h-11 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] text-white text-[14px] font-medium rounded-xl shadow-lg shadow-blue-500/25 hover:from-[#2563EB] hover:to-[#1D4ED8] disabled:opacity-60 cursor-pointer transition-all duration-200"
           >
             {isSubmitting ? (
               <span>Signing in...</span>
@@ -144,7 +137,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => console.log("Navigate to forgot password")}
-              className="text-[12px] font-medium text-[var(--color-sacco-blue)] hover:underline cursor-pointer"
+              className="text-[13px] font-medium text-blue-500 hover:text-blue-600 hover:underline cursor-pointer transition-colors"
             >
               Forgot password?
             </button>
@@ -152,7 +145,7 @@ export default function LoginPage() {
         </form>
 
         {/* ── Footer ── */}
-        <div className="mt-8 pt-5 border-t border-[rgba(0,0,0,0.06)] text-center">
+        <div className="mt-8 pt-6 border-t border-gray-100 text-center">
           <p className="sacco-caption">
             &copy; 2026 Fortune SACCO &middot; Powered by SACCO AI
           </p>

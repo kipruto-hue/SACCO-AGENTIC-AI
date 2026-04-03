@@ -42,150 +42,177 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* SACCO AI Design Tokens */
-  --color-sacco-blue: #185FA5;
-  --color-sacco-blue-light: #E8F1FA;
-  --color-sacco-green: #3B6D11;
-  --color-sacco-green-light: #EDF5E6;
-  --color-sacco-amber: #854F0B;
-  --color-sacco-amber-light: #FFF8E6;
-  --color-sacco-red: #A32D2D;
-  --color-sacco-red-light: #FDEDED;
-  --color-sacco-purple: #534AB7;
-  --color-sacco-purple-light: #EFEFEC;
-  --color-sacco-bg: #F5F5F3;
+  /* SACCO AI Design Tokens — Fintech Template Style */
+  --color-sacco-blue: #3B82F6;
+  --color-sacco-blue-light: #EFF6FF;
+  --color-sacco-blue-dark: #1E40AF;
+  --color-sacco-green: #10B981;
+  --color-sacco-green-light: #ECFDF5;
+  --color-sacco-green-dark: #047857;
+  --color-sacco-amber: #F59E0B;
+  --color-sacco-amber-light: #FFFBEB;
+  --color-sacco-amber-dark: #B45309;
+  --color-sacco-red: #EF4444;
+  --color-sacco-red-light: #FEF2F2;
+  --color-sacco-red-dark: #B91C1C;
+  --color-sacco-purple: #8B5CF6;
+  --color-sacco-purple-light: #F5F3FF;
+  --color-sacco-purple-dark: #6D28D9;
+  --color-sacco-bg: #F3F4F6;
   --color-sacco-surface: #FFFFFF;
-  --color-sacco-border: rgba(0, 0, 0, 0.10);
-  --color-sacco-text: #1A1A18;
-  --color-sacco-text-secondary: #6B6B67;
-  --color-sacco-text-caption: #8A8A85;
+  --color-sacco-sidebar-bg: #1F2937;
+  --color-sacco-sidebar-text: #E5E7EB;
+  --color-sacco-sidebar-active: #374151;
+  --color-sacco-text: #111827;
+  --color-sacco-text-secondary: #6B7280;
+  --color-sacco-text-caption: #9CA3AF;
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: #F5F5F3;
-  --foreground: #1A1A18;
+  --radius: 0.75rem;
+  --background: #F3F4F6;
+  --foreground: #111827;
   --card: #FFFFFF;
-  --card-foreground: #1A1A18;
+  --card-foreground: #111827;
   --popover: #FFFFFF;
-  --popover-foreground: #1A1A18;
-  --primary: #185FA5;
+  --popover-foreground: #111827;
+  --primary: #3B82F6;
   --primary-foreground: #FFFFFF;
-  --secondary: #F5F5F3;
-  --secondary-foreground: #1A1A18;
-  --muted: #F5F5F3;
-  --muted-foreground: #6B6B67;
-  --accent: #F5F5F3;
-  --accent-foreground: #1A1A18;
-  --destructive: #A32D2D;
-  --border: rgba(0, 0, 0, 0.10);
-  --input: rgba(0, 0, 0, 0.10);
-  --ring: #185FA5;
-  --chart-1: #185FA5;
-  --chart-2: #3B6D11;
-  --chart-3: #854F0B;
-  --chart-4: #534AB7;
-  --chart-5: #A32D2D;
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #1A1A18;
-  --sidebar-primary: #185FA5;
+  --secondary: #F3F4F6;
+  --secondary-foreground: #111827;
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --accent: #F3F4F6;
+  --accent-foreground: #111827;
+  --destructive: #EF4444;
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #3B82F6;
+  --chart-1: #3B82F6;
+  --chart-2: #10B981;
+  --chart-3: #F59E0B;
+  --chart-4: #8B5CF6;
+  --chart-5: #EF4444;
+  --sidebar: #1F2937;
+  --sidebar-foreground: #E5E7EB;
+  --sidebar-primary: #3B82F6;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E8F1FA;
-  --sidebar-accent-foreground: #185FA5;
-  --sidebar-border: rgba(0, 0, 0, 0.10);
-  --sidebar-ring: #185FA5;
+  --sidebar-accent: #374151;
+  --sidebar-accent-foreground: #E5E7EB;
+  --sidebar-border: #374151;
+  --sidebar-ring: #3B82F6;
 }
 
 @layer base {
   * {
-    @apply border-[var(--color-sacco-border)] outline-ring/50;
+    @apply border-gray-200 outline-ring/50;
   }
   body {
-    @apply bg-[var(--color-sacco-bg)] text-[var(--color-sacco-text)] font-sans;
+    @apply bg-[#F3F4F6] text-[#111827] font-sans;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-/* Inter font overrides */
+/* Font overrides */
 body, h1, h2, h3, h4, h5, h6, p, span, div, td, th, li, a, button, input, select, textarea, label {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
-/* SACCO-specific utility classes */
-.sacco-surface {
+/* ─── Card with shadow (template style) ─── */
+.sacco-card {
   background: #FFFFFF;
-  border: 0.5px solid rgba(0, 0, 0, 0.10);
-  border-radius: 12px;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+.sacco-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
+/* ─── Badge styles ─── */
 .sacco-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
+  padding: 3px 12px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
   line-height: 20px;
+  gap: 4px;
 }
 
+/* ─── Label ─── */
 .sacco-label {
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-sacco-text-secondary);
+  color: #6B7280;
 }
 
+/* ─── Caption ─── */
 .sacco-caption {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
-  color: var(--color-sacco-text-caption);
+  color: #9CA3AF;
 }
 
-/* No shadows anywhere — borders only */
-.no-shadow {
-  box-shadow: none !important;
-}
-
-/* Custom scrollbar */
+/* ─── Custom scrollbar ─── */
 .sacco-scroll::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 .sacco-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 .sacco-scroll::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
+  background: #D1D5DB;
   border-radius: 999px;
 }
+.sacco-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
 
-/* Skeleton pulse */
+/* ─── Skeleton pulse ─── */
 @keyframes sacco-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
 }
 .sacco-skeleton {
   animation: sacco-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  background: #E5E5E3;
-  border-radius: 6px;
+  background: #E5E7EB;
+  border-radius: 8px;
 }
 
-/* Table styling */
+/* ─── Table styling ─── */
 .sacco-table tr:nth-child(even) {
-  background: rgba(0, 0, 0, 0.02);
+  background: rgba(243, 244, 246, 0.5);
 }
 .sacco-table tr {
   border-bottom: none;
 }
 
-/* Drawer transition */
+/* ─── Drawer transition ─── */
 .drawer-slide {
   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Money formatting helper */
-.money::before {
-  content: "KES ";
-  font-size: 0.85em;
-  color: var(--color-sacco-text-secondary);
+/* ─── Gradient accents (for hero cards) ─── */
+.sacco-gradient-blue {
+  background: linear-gradient(135deg, #3B82F6, #1E40AF);
+}
+.sacco-gradient-green {
+  background: linear-gradient(135deg, #10B981, #047857);
+}
+.sacco-gradient-dark {
+  background: linear-gradient(135deg, #1F2937, #111827);
+}
+
+/* ─── Stat card glow on hover ─── */
+.stat-glow:hover {
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+}
+
+/* ─── Smooth transitions ─── */
+.transition-smooth {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }

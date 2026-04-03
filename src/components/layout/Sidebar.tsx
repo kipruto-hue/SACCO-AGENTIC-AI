@@ -11,20 +11,22 @@ import {
   FileText,
   Brain,
   CreditCard,
-  ChevronRight,
+  ChevronLeft,
   LogOut,
   Search,
+  Bell,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "Overview", href: "/", icon: LayoutDashboard },
-  { label: "Loan Applications", href: "/loans", icon: CreditCard },
+  { label: "Loans", href: "/loans", icon: CreditCard },
   { label: "Members", href: "/members", icon: Users },
   { label: "Risk Engine", href: "/risk-engine", icon: Brain },
   { label: "Monitoring", href: "/monitoring", icon: Activity },
-  { label: "SASRA Reports", href: "/reports", icon: FileText },
+  { label: "Reports", href: "/reports", icon: FileText },
 ];
 
 export function Sidebar() {
@@ -34,25 +36,29 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "fixed left-0 top-0 z-40 h-screen bg-white border-r border-[rgba(0,0,0,0.10)] flex flex-col transition-all duration-200 hidden md:flex",
-        collapsed ? "w-[64px]" : "w-[220px]"
+        "fixed left-0 top-0 z-40 h-screen flex flex-col transition-all duration-300 hidden md:flex",
+        "bg-[#1F2937]",
+        collapsed ? "w-[72px]" : "w-[240px]"
       )}
     >
       {/* Logo */}
-      <div className="flex items-center gap-2.5 px-4 h-16 border-b border-[rgba(0,0,0,0.10)]">
-        <div className="w-8 h-8 rounded-lg bg-[var(--color-sacco-blue)] flex items-center justify-center shrink-0">
-          <ShieldCheck className="w-4 h-4 text-white" />
+      <div className="flex items-center gap-3 px-5 h-[72px] border-b border-[#374151]">
+        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#1E40AF] flex items-center justify-center shrink-0 shadow-lg shadow-blue-500/20">
+          <Sparkles className="w-4.5 h-4.5 text-white" />
         </div>
         {!collapsed && (
           <div className="flex flex-col min-w-0">
-            <span className="text-sm font-medium text-[var(--color-sacco-text)] truncate">SACCO AI</span>
-            <span className="text-[11px] text-[var(--color-sacco-text-caption)]">Fortune SACCO</span>
+            <span className="text-[15px] font-semibold text-white tracking-tight">SACCO AI</span>
+            <span className="text-[11px] text-[#9CA3AF]">Fortune SACCO</span>
           </div>
         )}
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 py-3 px-2 space-y-0.5 overflow-y-auto sacco-scroll">
+      <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto sacco-scroll">
+        {!collapsed && (
+          <p className="sacco-label text-[10px] text-[#6B7280] px-3 mb-2">Menu</p>
+        )}
         {navItems.map((item) => {
           const isActive =
             item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -61,13 +67,13 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium transition-colors",
+                "flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-200",
                 isActive
-                  ? "bg-[var(--color-sacco-blue-light)] text-[var(--color-sacco-blue)] border-l-[3px] border-[var(--color-sacco-blue)] pl-[7px]"
-                  : "text-[var(--color-sacco-text-secondary)] hover:bg-[rgba(0,0,0,0.04)] hover:text-[var(--color-sacco-text)] border-l-[3px] border-transparent pl-[7px]"
+                  ? "bg-[#3B82F6] text-white shadow-lg shadow-blue-500/25"
+                  : "text-[#9CA3AF] hover:bg-[#374151] hover:text-white"
               )}
             >
-              <item.icon className="w-[18px] h-[18px] shrink-0" />
+              <item.icon className={cn("w-5 h-5 shrink-0", isActive && "text-white")} />
               {!collapsed && <span className="truncate">{item.label}</span>}
             </Link>
           );
@@ -77,22 +83,22 @@ export function Sidebar() {
       {/* Collapse toggle */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="flex items-center justify-center h-8 border-t border-[rgba(0,0,0,0.10)] text-[var(--color-sacco-text-caption)] hover:text-[var(--color-sacco-text)] transition-colors"
+        className="flex items-center justify-center h-10 mx-3 mb-2 rounded-lg text-[#6B7280] hover:bg-[#374151] hover:text-white transition-colors"
       >
-        <ChevronRight className={cn("w-4 h-4 transition-transform", collapsed && "rotate-180")} />
+        <ChevronLeft className={cn("w-4 h-4 transition-transform", collapsed && "rotate-180")} />
       </button>
 
       {/* User */}
       {!collapsed && (
-        <div className="flex items-center gap-2.5 px-4 py-3 border-t border-[rgba(0,0,0,0.10)]">
-          <div className="w-8 h-8 rounded-full bg-[var(--color-sacco-blue-light)] flex items-center justify-center shrink-0">
-            <span className="text-xs font-medium text-[var(--color-sacco-blue)]">JO</span>
+        <div className="flex items-center gap-3 px-4 py-4 mx-3 mb-3 rounded-xl bg-[#374151]">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#8B5CF6] flex items-center justify-center shrink-0">
+            <span className="text-xs font-semibold text-white">JO</span>
           </div>
           <div className="flex flex-col min-w-0 flex-1">
-            <span className="text-[13px] font-medium text-[var(--color-sacco-text)] truncate">Jane Odhiambo</span>
-            <span className="text-[11px] text-[var(--color-sacco-text-caption)]">Loan Officer</span>
+            <span className="text-[13px] font-medium text-white truncate">Jane Odhiambo</span>
+            <span className="text-[11px] text-[#9CA3AF]">Loan Officer</span>
           </div>
-          <LogOut className="w-4 h-4 text-[var(--color-sacco-text-caption)] cursor-pointer hover:text-[var(--color-sacco-text)]" />
+          <LogOut className="w-4 h-4 text-[#6B7280] cursor-pointer hover:text-white transition-colors" />
         </div>
       )}
     </aside>
@@ -103,8 +109,8 @@ export function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-[rgba(0,0,0,0.10)] md:hidden">
-      <div className="flex items-center justify-around h-14 px-2">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 md:hidden safe-bottom">
+      <div className="flex items-center justify-around h-16 px-2">
         {navItems.slice(0, 5).map((item) => {
           const isActive =
             item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -113,14 +119,14 @@ export function MobileNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg min-w-[48px]",
+                "flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl min-w-[48px] transition-colors",
                 isActive
-                  ? "text-[var(--color-sacco-blue)]"
-                  : "text-[var(--color-sacco-text-caption)]"
+                  ? "text-[#3B82F6]"
+                  : "text-[#9CA3AF]"
               )}
             >
-              <item.icon className="w-5 h-5" />
-              <span className="text-[10px] font-medium">{item.label.split(" ")[0]}</span>
+              <item.icon className={cn("w-5 h-5", isActive && "stroke-[2.5px]")} />
+              <span className={cn("text-[10px] font-medium", isActive && "font-semibold")}>{item.label.split(" ")[0]}</span>
             </Link>
           );
         })}
@@ -131,20 +137,30 @@ export function MobileNav() {
 
 export function Topbar({ title }: { title: string }) {
   return (
-    <div className="flex items-center justify-between h-16 px-6 border-b border-[rgba(0,0,0,0.10)] bg-white md:border-b-0 md:px-0">
+    <div className="flex items-center justify-between h-[72px] px-0">
       <div>
-        <h1 className="text-lg font-medium text-[var(--color-sacco-text)]">{title}</h1>
-        <p className="text-[11px] text-[var(--color-sacco-text-caption)]">
-          {new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
-          {" "}· Fortune SACCO
+        <h1 className="text-[20px] font-semibold text-[#111827]">{title}</h1>
+        <p className="text-[13px] text-[#9CA3AF] mt-0.5">
+          {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })}
         </p>
       </div>
-      <div className="flex items-center gap-2">
-        <Button variant="outline" size="sm" className="gap-1.5 text-[13px] border-[rgba(0,0,0,0.10)] bg-white hover:bg-[rgba(0,0,0,0.04)]">
-          <Search className="w-3.5 h-3.5" />
-          Search
+      <div className="flex items-center gap-3">
+        <Button
+          variant="outline"
+          size="sm"
+          className="gap-2 text-[13px] border-gray-200 bg-white hover:bg-gray-50 rounded-xl h-10 px-4 shadow-sm"
+        >
+          <Search className="w-4 h-4 text-[#6B7280]" />
+          <span className="hidden sm:inline">Search</span>
         </Button>
-        <Button size="sm" className="gap-1.5 text-[13px] bg-[var(--color-sacco-blue)] hover:bg-[var(--color-sacco-blue)] text-white">
+        <button className="relative w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center shadow-sm hover:bg-gray-50 transition-colors">
+          <Bell className="w-4 h-4 text-[#6B7280]" />
+          <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#EF4444] text-white text-[10px] font-bold flex items-center justify-center">3</span>
+        </button>
+        <Button
+          size="sm"
+          className="gap-2 text-[13px] bg-gradient-to-r from-[#3B82F6] to-[#2563EB] hover:from-[#2563EB] hover:to-[#1D4ED8] text-white rounded-xl h-10 px-5 shadow-lg shadow-blue-500/25 font-medium"
+        >
           + New Application
         </Button>
       </div>

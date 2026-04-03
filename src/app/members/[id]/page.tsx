@@ -12,8 +12,9 @@ import {
   ShieldCheck,
   AlertTriangle,
   Clock,
-  ChevronRight,
   User,
+  CircleDollarSign,
+  CreditCard,
 } from "lucide-react";
 import {
   LineChart,
@@ -34,82 +35,104 @@ import {
   formatMoney,
   formatDate,
   getInitials,
-  getStatusColor,
   getStatusLabel,
 } from "@/lib/mock-data";
-import type { Member, MemberLoan, MonitoringAlert } from "@/types";
+import type { MemberLoan, MonitoringAlert } from "@/types";
 
 /* ─── Helpers ─── */
-function kycBadgeStyle(status: string): string {
+function formatSaccoType(t: string): string {
+  return t === "fixed_deposit"
+    ? "Fixed Deposit"
+    : t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+function kycBadgeClasses(status: string): string {
   switch (status) {
     case "verified":
-      return "bg-[var(--color-sacco-green-light)] text-[var(--color-sacco-green)]";
+      return "bg-green-50 text-green-600";
     case "pending":
-      return "bg-[var(--color-sacco-amber-light)] text-[var(--color-sacco-amber)]";
+      return "bg-amber-50 text-amber-600";
     case "flagged":
-      return "bg-[var(--color-sacco-red-light)] text-[var(--color-sacco-red)]";
+      return "bg-red-50 text-red-600";
     default:
-      return "bg-[var(--color-sacco-bg)] text-[var(--color-sacco-text-secondary)]";
+      return "bg-gray-50 text-gray-500";
   }
 }
 
-function riskPillStyle(score: number): string {
-  if (score < 20) return "bg-[var(--color-sacco-green-light)] text-[var(--color-sacco-green)]";
-  if (score < 35) return "bg-[var(--color-sacco-amber-light)] text-[var(--color-sacco-amber)]";
-  return "bg-[var(--color-sacco-red-light)] text-[var(--color-sacco-red)]";
+function riskPillClasses(score: number): string {
+  if (score < 20) return "bg-green-50 text-green-600";
+  if (score < 35) return "bg-amber-50 text-amber-600";
+  return "bg-red-50 text-red-600";
 }
 
-function loanStatusBadgeStyle(status: string): string {
+function loanStatusBadgeClasses(status: string): string {
   switch (status) {
     case "ACTIVE":
     case "REPAID":
     case "AUTO_APPROVED":
     case "APPROVED":
     case "DISBURSED":
-      return "bg-[var(--color-sacco-green-light)] text-[var(--color-sacco-green)]";
+      return "bg-green-50 text-green-600";
     case "ESCALATED":
     case "CONDITIONAL":
     case "PENDING":
-      return "bg-[var(--color-sacco-amber-light)] text-[var(--color-sacco-amber)]";
+      return "bg-amber-50 text-amber-600";
     case "DEFAULTED":
     case "REJECTED":
-      return "bg-[var(--color-sacco-red-light)] text-[var(--color-sacco-red)]";
+      return "bg-red-50 text-red-600";
     default:
-      return "bg-[var(--color-sacco-bg)] text-[var(--color-sacco-text-secondary)]";
+      return "bg-gray-50 text-gray-500";
   }
 }
 
-function alertTierStyle(tier: string): string {
+function alertTierClasses(tier: string): string {
   switch (tier) {
     case "red":
-      return "bg-[var(--color-sacco-red-light)] text-[var(--color-sacco-red)]";
+      return "bg-red-50 text-red-600";
     case "orange":
-      return "bg-[var(--color-sacco-amber-light)] text-[var(--color-sacco-amber)]";
+      return "bg-amber-50 text-amber-600";
     case "yellow":
-      return "bg-[var(--color-sacco-amber-light)] text-[var(--color-sacco-amber)]";
+      return "bg-yellow-50 text-yellow-600";
     default:
-      return "bg-[var(--color-sacco-bg)] text-[var(--color-sacco-text-secondary)]";
+      return "bg-gray-50 text-gray-500";
+  }
+}
+
+function alertTierBarColor(tier: string): string {
+  switch (tier) {
+    case "red":
+      return "bg-red-500";
+    case "orange":
+      return "bg-amber-500";
+    case "yellow":
+      return "bg-yellow-500";
+    default:
+      return "bg-gray-400";
   }
 }
 
 /* ─── Tab type ─── */
 type TabKey = "loans" | "payments" | "risk" | "alerts";
-const TABS: { key: TabKey; label: string }[] = [
-  { key: "loans", label: "Loans" },
-  { key: "payments", label: "Payments" },
-  { key: "risk", label: "Risk History" },
-  { key: "alerts", label: "Alerts" },
+const TABS: { key: TabKey; label: string; icon: React.ElementType }[] = [
+  { key: "loans", label: "Loans", icon: CreditCard },
+  { key: "payments", label: "Payments", icon: CircleDollarSign },
+  { key: "risk", label: "Risk History", icon: AlertTriangle },
+  { key: "alerts", label: "Alerts", icon: ShieldCheck },
 ];
 
 /* ─── Custom Tooltip for Chart ─── */
 function ChartTooltip({ active, payload, label }: any) {
   if (!active || !payload?.length) return null;
   const score = payload[0]?.value ?? 0;
+  let colorClass = "text-green-600";
+  if (score >= 35) colorClass = "text-red-600";
+  else if (score >= 20) colorClass = "text-amber-600";
+
   return (
-    <div className="bg-white border border-[rgba(0,0,0,0.10)] rounded-lg px-3 py-2">
-      <p className="text-[11px] text-[var(--color-sacco-text-caption)]">{label}</p>
-      <p className="text-[13px] font-medium text-[var(--color-sacco-text)]">
-        Risk Score: {score}
+    <div className="bg-white rounded-xl shadow-lg shadow-black/10 border border-gray-100 px-4 py-3">
+      <p className="text-[12px] text-[#9CA3AF] mb-1">{label}</p>
+      <p className="text-[15px] font-semibold text-[#111827]">
+        Risk Score: <span className={colorClass}>{score}</span>
       </p>
     </div>
   );
@@ -143,25 +166,27 @@ export default function MemberProfilePage() {
 
   if (!member) {
     return (
-      <div className="min-h-screen bg-[var(--color-sacco-bg)]">
+      <div className="min-h-screen bg-[#F3F4F6]">
         <Sidebar />
         <MobileNav />
-        <main className="md:ml-[220px] pb-20 md:pb-0">
+        <main className="md:ml-[240px] pb-20 md:pb-6">
           <div className="p-6">
             <Topbar title="Member Profile" />
-            <div className="mt-12 flex flex-col items-center justify-center">
-              <User className="w-12 h-12 text-[var(--color-sacco-text-caption)] mb-3" />
-              <h2 className="text-lg font-medium text-[var(--color-sacco-text)]">
+            <div className="mt-16 flex flex-col items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                <User className="w-8 h-8 text-[#9CA3AF]" />
+              </div>
+              <h2 className="text-[18px] font-semibold text-[#111827]">
                 Member not found
               </h2>
-              <p className="text-[13px] text-[var(--color-sacco-text-secondary)] mt-1">
+              <p className="text-[14px] text-[#6B7280] mt-1.5">
                 No member exists with ID &quot;{memberId}&quot;
               </p>
               <Link
                 href="/members"
-                className="mt-4 text-[13px] font-medium text-[var(--color-sacco-blue)] hover:underline"
+                className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-blue-500 hover:text-blue-600 transition-colors"
               >
-                &larr; Back to Members
+                ← Back to Members
               </Link>
             </div>
           </div>
@@ -171,223 +196,214 @@ export default function MemberProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--color-sacco-bg)]">
+    <div className="min-h-screen bg-[#F3F4F6]">
       <Sidebar />
       <MobileNav />
 
-      <main className="md:ml-[220px] pb-20 md:pb-0">
+      <main className="md:ml-[240px] pb-20 md:pb-6">
         <div className="p-6">
           <Topbar title="Member Profile" />
 
           {/* Back link */}
           <Link
             href="/members"
-            className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--color-sacco-blue)] hover:underline"
+            className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-blue-500 hover:text-blue-600 transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4 h-4" />
             Back to Members
           </Link>
 
-          <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* ─── Left Column: Member Card ─── */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-xl p-5 border border-[rgba(0,0,0,0.10)]">
+              <div className="sacco-card p-6">
                 {/* Avatar + Name */}
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-12 h-12 rounded-full bg-[var(--color-sacco-blue-light)] flex items-center justify-center mb-3">
-                    <span className="text-[16px] font-medium text-[var(--color-sacco-blue)]">
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20 mb-4">
+                    <span className="text-[18px] font-bold text-white">
                       {getInitials(member.first_name, member.last_name)}
                     </span>
                   </div>
-                  <h2 className="text-[18px] font-medium text-[var(--color-sacco-text)]">
+                  <h2 className="text-[18px] font-semibold text-[#111827]">
                     {member.first_name} {member.last_name}
                   </h2>
-                  <p className="text-[13px] text-[var(--color-sacco-text-secondary)] font-mono mt-0.5">
+                  <p className="text-[13px] text-[#6B7280] font-mono mt-1">
                     {member.id}
                   </p>
                 </div>
 
                 {/* Contact Info */}
-                <div className="mt-5 space-y-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)] w-20 shrink-0">
-                      ID
-                    </span>
-                    <span className="text-[13px] text-[var(--color-sacco-text)] font-mono">
-                      {member.national_id}
-                    </span>
+                <div className="mt-6 space-y-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center shrink-0">
+                      <User className="w-3.5 h-3.5 text-[#6B7280]" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] text-[#9CA3AF] uppercase tracking-wider font-medium">National ID</p>
+                      <p className="text-[14px] text-[#111827] font-mono">{member.national_id}</p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2.5">
-                    <Phone className="w-3.5 h-3.5 text-[var(--color-sacco-text-caption)] ml-[68px]" />
-                    <span className="text-[13px] text-[var(--color-sacco-text)]">
-                      {member.phone}
-                    </span>
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center shrink-0">
+                      <Phone className="w-3.5 h-3.5 text-[#6B7280]" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] text-[#9CA3AF] uppercase tracking-wider font-medium">Phone</p>
+                      <p className="text-[14px] text-[#111827]">{member.phone}</p>
+                    </div>
                   </div>
                   {member.email && (
-                    <div className="flex items-center gap-2.5">
-                      <Mail className="w-3.5 h-3.5 text-[var(--color-sacco-text-caption)] ml-[68px]" />
-                      <span className="text-[13px] text-[var(--color-sacco-text)] truncate">
-                        {member.email}
-                      </span>
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center shrink-0">
+                        <Mail className="w-3.5 h-3.5 text-[#6B7280]" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[11px] text-[#9CA3AF] uppercase tracking-wider font-medium">Email</p>
+                        <p className="text-[14px] text-[#111827] truncate">{member.email}</p>
+                      </div>
                     </div>
                   )}
                 </div>
 
                 {/* Divider */}
-                <div className="my-4 border-t border-[rgba(0,0,0,0.10)]" />
+                <div className="border-t border-gray-100 my-5" />
 
                 {/* Details */}
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                      Member Since
-                    </span>
-                    <span className="text-[13px] text-[var(--color-sacco-text)]">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-3.5 h-3.5 text-[#9CA3AF]" />
+                      <span className="text-[13px] text-[#6B7280]">Member Since</span>
+                    </div>
+                    <span className="text-[13px] font-medium text-[#111827]">
                       {formatDate(member.member_since)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                      Tenure
-                    </span>
-                    <span className="text-[13px] text-[var(--color-sacco-text)]">
+                    <span className="text-[13px] text-[#6B7280]">Tenure</span>
+                    <span className="text-[13px] font-medium text-[#111827]">
                       {member.sacco_tenure_months} months
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                      Shares
-                    </span>
-                    <span className="text-[13px] font-medium text-[var(--color-sacco-text)]">
+                    <span className="text-[13px] text-[#6B7280]">Shares</span>
+                    <span className="text-[13px] font-semibold text-[#111827]">
                       {formatMoney(member.shares_balance)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                      SACCO Type
-                    </span>
-                    <span className="text-[13px] text-[var(--color-sacco-text)]">
-                      {member.sacco_type === "fixed_deposit"
-                        ? "Fixed Deposit"
-                        : member.sacco_type.charAt(0).toUpperCase() +
-                          member.sacco_type.slice(1)}
+                    <span className="text-[13px] text-[#6B7280]">SACCO Type</span>
+                    <span className="text-[13px] font-medium text-[#111827]">
+                      {formatSaccoType(member.sacco_type)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                      County
-                    </span>
-                    <span className="text-[13px] text-[var(--color-sacco-text)]">
+                    <span className="text-[13px] text-[#6B7280]">County</span>
+                    <span className="text-[13px] font-medium text-[#111827]">
                       {member.county}
                     </span>
                   </div>
                 </div>
 
                 {/* Divider */}
-                <div className="my-4 border-t border-[rgba(0,0,0,0.10)]" />
+                <div className="border-t border-gray-100 my-5" />
 
-                {/* KYC Status */}
-                <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                    KYC Status
-                  </span>
+                {/* KYC + Risk badges */}
+                <div className="flex items-center gap-3">
+                  <span className="text-[13px] text-[#6B7280]">KYC</span>
                   <span
-                    className={`inline-flex items-center rounded-full px-2.5 py-[2px] text-[12px] font-medium ${kycBadgeStyle(
-                      member.kyc_status
-                    )}`}
+                    className={`inline-flex items-center rounded-lg px-3 py-1 text-[12px] font-semibold capitalize ${kycBadgeClasses(member.kyc_status)}`}
                   >
-                    {member.kyc_status.charAt(0).toUpperCase() +
-                      member.kyc_status.slice(1)}
+                    {member.kyc_status}
                   </span>
                 </div>
-
-                {/* Risk Score */}
-                <div className="flex items-center justify-between mt-3">
-                  <span className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                    Risk Score
+                <div className="flex items-center gap-3 mt-3">
+                  <span className="text-[13px] text-[#6B7280]">Risk</span>
+                  <span
+                    className={`inline-flex items-center rounded-lg px-3 py-1 text-[12px] font-semibold ${riskPillClasses(member.risk_score)}`}
+                  >
+                    {member.risk_score} — {member.risk_tier}
                   </span>
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2.5 py-[2px] text-[12px] font-medium ${riskPillStyle(
-                        member.risk_score
-                      )}`}
-                    >
-                      {member.risk_score}
-                    </span>
-                    <span className="text-[11px] text-[var(--color-sacco-text-caption)]">
-                      {member.risk_tier}
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
 
-            {/* ─── Right Column: Tabs ─── */}
+            {/* ─── Right Column: Tabbed Content ─── */}
             <div className="lg:col-span-2">
-              {/* Tab buttons */}
-              <div className="flex items-center gap-1 bg-white rounded-xl border border-[rgba(0,0,0,0.10)] p-1">
-                {TABS.map((tab) => (
-                  <button
-                    key={tab.key}
-                    onClick={() => setActiveTab(tab.key)}
-                    className={`flex-1 px-4 py-2 rounded-lg text-[13px] font-medium transition-colors ${
-                      activeTab === tab.key
-                        ? "bg-[var(--color-sacco-blue)] text-white"
-                        : "text-[var(--color-sacco-text-secondary)] hover:text-[var(--color-sacco-text)] hover:bg-[rgba(0,0,0,0.04)]"
-                    }`}
-                  >
-                    {tab.label}
-                    {tab.key === "alerts" && alerts.length > 0 && (
-                      <span
-                        className={`ml-1.5 inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-medium ${
-                          activeTab === tab.key
-                            ? "bg-white/20 text-white"
-                            : "bg-[var(--color-sacco-red-light)] text-[var(--color-sacco-red)]"
-                        }`}
-                      >
-                        {alerts.length}
-                      </span>
-                    )}
-                  </button>
-                ))}
+              {/* Tabs */}
+              <div className="flex items-center gap-0 border-b border-gray-200 mb-6">
+                {TABS.map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeTab === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      onClick={() => setActiveTab(tab.key)}
+                      className={`flex items-center gap-2 px-5 py-3 text-[14px] font-medium transition-colors relative ${
+                        isActive
+                          ? "text-blue-500"
+                          : "text-[#6B7280] hover:text-[#111827]"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                      {tab.label}
+                      {tab.key === "alerts" && alerts.length > 0 && (
+                        <span
+                          className={`inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold ${
+                            isActive
+                              ? "bg-blue-50 text-blue-600"
+                              : "bg-red-50 text-red-500"
+                          }`}
+                        >
+                          {alerts.length}
+                        </span>
+                      )}
+                      {isActive && (
+                        <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Tab Content */}
-              <div className="mt-4">
+              <div>
                 {/* ─── Loans Tab ─── */}
                 {activeTab === "loans" && (
-                  <div className="bg-white rounded-xl border border-[rgba(0,0,0,0.10)] overflow-hidden">
+                  <div className="sacco-card overflow-hidden">
                     {loans.length === 0 ? (
-                      <div className="px-6 py-12 text-center">
-                        <Wallet className="w-8 h-8 mx-auto mb-2 text-[var(--color-sacco-text-caption)]" />
-                        <p className="text-[13px] text-[var(--color-sacco-text-secondary)]">
+                      <div className="px-6 py-16 text-center">
+                        <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3">
+                          <Wallet className="w-6 h-6 text-[#9CA3AF]" />
+                        </div>
+                        <p className="text-[14px] font-medium text-[#6B7280]">
                           No loan history
                         </p>
-                        <p className="text-[11px] text-[var(--color-sacco-text-caption)] mt-1">
+                        <p className="text-[13px] text-[#9CA3AF] mt-1">
                           This member has not taken any loans yet
                         </p>
                       </div>
                     ) : (
                       <div className="max-h-[500px] overflow-y-auto sacco-scroll">
-                        <table className="w-full sacco-table">
+                        <table className="w-full">
                           <thead>
-                            <tr className="border-b border-[rgba(0,0,0,0.10)]">
-                              <th className="text-left px-4 py-3 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
+                            <tr className="border-b border-gray-100">
+                              <th className="text-left px-5 py-3.5 text-[12px] font-semibold uppercase tracking-wider text-[#6B7280]">
                                 Loan ID
                               </th>
-                              <th className="text-left px-4 py-3 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                                Purpose
-                              </th>
-                              <th className="text-right px-4 py-3 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
+                              <th className="text-right px-4 py-3.5 text-[12px] font-semibold uppercase tracking-wider text-[#6B7280]">
                                 Amount
                               </th>
-                              <th className="text-center px-4 py-3 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
+                              <th className="text-left px-4 py-3.5 text-[12px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                                Purpose
+                              </th>
+                              <th className="text-center px-4 py-3.5 text-[12px] font-semibold uppercase tracking-wider text-[#6B7280]">
                                 Status
                               </th>
-                              <th className="text-left px-4 py-3 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
-                                Disbursed
+                              <th className="text-left px-4 py-3.5 text-[12px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                                Date
                               </th>
-                              <th className="text-right px-4 py-3 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-secondary)]">
+                              <th className="text-right px-5 py-3.5 text-[12px] font-semibold uppercase tracking-wider text-[#6B7280]">
                                 Progress
                               </th>
                             </tr>
@@ -396,54 +412,52 @@ export default function MemberProfilePage() {
                             {loans.map((loan) => (
                               <tr
                                 key={loan.id}
-                                className="border-b-0 hover:bg-[rgba(0,0,0,0.02)] transition-colors"
+                                className="border-b border-gray-50 last:border-b-0 hover:bg-gray-50 transition-colors"
                               >
-                                <td className="px-4 py-3">
-                                  <span className="text-[13px] font-mono text-[var(--color-sacco-blue)]">
+                                <td className="px-5 py-3.5">
+                                  <span className="text-[13px] font-medium font-mono text-blue-500">
                                     {loan.id}
                                   </span>
                                 </td>
-                                <td className="px-4 py-3">
-                                  <span className="text-[13px] text-[var(--color-sacco-text)]">
-                                    {loan.purpose}
-                                  </span>
-                                </td>
-                                <td className="px-4 py-3 text-right">
-                                  <span className="text-[13px] font-medium text-[var(--color-sacco-text)]">
+                                <td className="px-4 py-3.5 text-right">
+                                  <span className="text-[13px] font-semibold text-[#111827]">
                                     {formatMoney(loan.amount)}
                                   </span>
                                 </td>
-                                <td className="px-4 py-3 text-center">
+                                <td className="px-4 py-3.5">
+                                  <span className="text-[13px] text-[#6B7280]">
+                                    {loan.purpose}
+                                  </span>
+                                </td>
+                                <td className="px-4 py-3.5 text-center">
                                   <span
-                                    className={`inline-flex items-center rounded-full px-2.5 py-[2px] text-[11px] font-medium ${loanStatusBadgeStyle(
-                                      loan.status
-                                    )}`}
+                                    className={`inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-semibold ${loanStatusBadgeClasses(loan.status)}`}
                                   >
                                     {getStatusLabel(loan.status)}
                                   </span>
                                 </td>
-                                <td className="px-4 py-3">
-                                  <span className="text-[13px] text-[var(--color-sacco-text-secondary)]">
+                                <td className="px-4 py-3.5">
+                                  <span className="text-[13px] text-[#9CA3AF]">
                                     {formatDate(loan.disbursed_at)}
                                   </span>
                                 </td>
-                                <td className="px-4 py-3">
-                                  <div className="flex items-center justify-end gap-2">
-                                    <div className="w-20 h-1.5 rounded-full bg-[var(--color-sacco-bg)] overflow-hidden">
+                                <td className="px-5 py-3.5">
+                                  <div className="flex items-center justify-end gap-2.5">
+                                    <div className="w-20 h-2 rounded-full bg-gray-100 overflow-hidden">
                                       <div
-                                        className="h-full rounded-full transition-all"
+                                        className="h-full rounded-full transition-all duration-300"
                                         style={{
                                           width: `${loan.repayment_progress}%`,
                                           backgroundColor:
                                             loan.repayment_progress === 100
-                                              ? "var(--color-sacco-green)"
+                                              ? "#10B981"
                                               : loan.repayment_progress > 50
-                                                ? "var(--color-sacco-blue)"
-                                                : "var(--color-sacco-amber)",
+                                                ? "#3B82F6"
+                                                : "#F59E0B",
                                         }}
                                       />
                                     </div>
-                                    <span className="text-[11px] text-[var(--color-sacco-text-caption)] w-8 text-right">
+                                    <span className="text-[12px] text-[#9CA3AF] font-medium w-9 text-right">
                                       {loan.repayment_progress}%
                                     </span>
                                   </div>
@@ -459,39 +473,41 @@ export default function MemberProfilePage() {
 
                 {/* ─── Payments Tab ─── */}
                 {activeTab === "payments" && (
-                  <div className="bg-white rounded-xl border border-[rgba(0,0,0,0.10)] px-6 py-12 text-center">
-                    <Clock className="w-8 h-8 mx-auto mb-2 text-[var(--color-sacco-text-caption)]" />
-                    <p className="text-[14px] font-medium text-[var(--color-sacco-text)]">
-                      Repayment schedule
+                  <div className="sacco-card px-6 py-16 text-center">
+                    <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4">
+                      <Clock className="w-7 h-7 text-blue-500" />
+                    </div>
+                    <p className="text-[16px] font-semibold text-[#111827]">
+                      Repayment Schedule
                     </p>
-                    <p className="text-[13px] text-[var(--color-sacco-text-secondary)] mt-1">
-                      Coming soon — detailed payment history and upcoming instalments
+                    <p className="text-[14px] text-[#6B7280] mt-2 max-w-md mx-auto leading-relaxed">
+                      Coming soon — detailed payment history, upcoming instalments, and M-Pesa transaction tracking.
                     </p>
                   </div>
                 )}
 
                 {/* ─── Risk History Tab ─── */}
                 {activeTab === "risk" && (
-                  <div className="bg-white rounded-xl border border-[rgba(0,0,0,0.10)] p-5">
-                    <div className="flex items-center justify-between mb-4">
+                  <div className="sacco-card p-6">
+                    <div className="flex items-center justify-between mb-5">
                       <div>
-                        <h3 className="text-[14px] font-medium text-[var(--color-sacco-text)]">
+                        <h3 className="text-[16px] font-semibold text-[#111827]">
                           Risk Score Trend
                         </h3>
-                        <p className="text-[11px] text-[var(--color-sacco-text-caption)] mt-0.5">
+                        <p className="text-[13px] text-[#9CA3AF] mt-0.5">
                           Monthly risk score over the past 7 months
                         </p>
                       </div>
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-4">
                         <div className="flex items-center gap-1.5">
-                          <div className="w-2 h-2 rounded-full bg-[var(--color-sacco-amber)]" />
-                          <span className="text-[11px] text-[var(--color-sacco-text-caption)]">
+                          <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                          <span className="text-[12px] text-[#9CA3AF]">
                             Medium (20)
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <div className="w-2 h-2 rounded-full bg-[var(--color-sacco-red)]" />
-                          <span className="text-[11px] text-[var(--color-sacco-text-caption)]">
+                          <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                          <span className="text-[12px] text-[#9CA3AF]">
                             High (35)
                           </span>
                         </div>
@@ -501,9 +517,14 @@ export default function MemberProfilePage() {
                     {riskHistory.length === 0 ? (
                       <div className="h-64 flex items-center justify-center">
                         <div className="text-center">
-                          <AlertTriangle className="w-8 h-8 mx-auto mb-2 text-[var(--color-sacco-text-caption)]" />
-                          <p className="text-[13px] text-[var(--color-sacco-text-secondary)]">
+                          <div className="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center mx-auto mb-3">
+                            <AlertTriangle className="w-6 h-6 text-amber-500" />
+                          </div>
+                          <p className="text-[14px] font-medium text-[#6B7280]">
                             No risk history available
+                          </p>
+                          <p className="text-[13px] text-[#9CA3AF] mt-1">
+                            Risk data will appear after the first scoring cycle
                           </p>
                         </div>
                       </div>
@@ -516,57 +537,54 @@ export default function MemberProfilePage() {
                           >
                             <CartesianGrid
                               strokeDasharray="3 3"
-                              stroke="rgba(0,0,0,0.06)"
+                              stroke="#F3F4F6"
+                              vertical={false}
                             />
                             <XAxis
                               dataKey="date"
                               tick={{
-                                fontSize: 11,
-                                fill: "var(--color-sacco-text-caption)",
+                                fontSize: 12,
+                                fill: "#9CA3AF",
                               }}
-                              axisLine={{
-                                stroke: "rgba(0,0,0,0.10)",
-                              }}
+                              axisLine={{ stroke: "#E5E7EB" }}
                               tickLine={false}
                             />
                             <YAxis
                               domain={[0, 100]}
                               tick={{
-                                fontSize: 11,
-                                fill: "var(--color-sacco-text-caption)",
+                                fontSize: 12,
+                                fill: "#9CA3AF",
                               }}
-                              axisLine={{
-                                stroke: "rgba(0,0,0,0.10)",
-                              }}
+                              axisLine={{ stroke: "#E5E7EB" }}
                               tickLine={false}
                             />
                             <Tooltip content={<ChartTooltip />} />
                             <ReferenceLine
                               y={20}
-                              stroke="var(--color-sacco-amber)"
+                              stroke="#F59E0B"
                               strokeDasharray="6 4"
-                              strokeWidth={1}
+                              strokeWidth={1.5}
                             />
                             <ReferenceLine
                               y={35}
-                              stroke="var(--color-sacco-red)"
+                              stroke="#EF4444"
                               strokeDasharray="6 4"
-                              strokeWidth={1}
+                              strokeWidth={1.5}
                             />
                             <Line
                               type="monotone"
                               dataKey="risk_score"
-                              stroke="var(--color-sacco-blue)"
-                              strokeWidth={2}
+                              stroke="#3B82F6"
+                              strokeWidth={2.5}
                               dot={{
                                 r: 4,
                                 fill: "white",
-                                stroke: "var(--color-sacco-blue)",
+                                stroke: "#3B82F6",
                                 strokeWidth: 2,
                               }}
                               activeDot={{
-                                r: 5,
-                                fill: "var(--color-sacco-blue)",
+                                r: 6,
+                                fill: "#3B82F6",
                                 stroke: "white",
                                 strokeWidth: 2,
                               }}
@@ -580,72 +598,71 @@ export default function MemberProfilePage() {
 
                 {/* ─── Alerts Tab ─── */}
                 {activeTab === "alerts" && (
-                  <div className="bg-white rounded-xl border border-[rgba(0,0,0,0.10)] overflow-hidden">
+                  <div className="sacco-card overflow-hidden">
                     {alerts.length === 0 ? (
-                      <div className="px-6 py-12 text-center">
-                        <ShieldCheck className="w-8 h-8 mx-auto mb-2 text-[var(--color-sacco-green)]" />
-                        <p className="text-[13px] text-[var(--color-sacco-text-secondary)]">
+                      <div className="px-6 py-16 text-center">
+                        <div className="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-3">
+                          <ShieldCheck className="w-7 h-7 text-green-500" />
+                        </div>
+                        <p className="text-[14px] font-medium text-[#6B7280]">
                           No alerts for this member
                         </p>
-                        <p className="text-[11px] text-[var(--color-sacco-text-caption)] mt-1">
+                        <p className="text-[13px] text-[#9CA3AF] mt-1">
                           All clear — no monitoring alerts have been triggered
                         </p>
                       </div>
                     ) : (
-                      <div className="max-h-[500px] overflow-y-auto sacco-scroll">
+                      <div className="max-h-[500px] overflow-y-auto sacco-scroll divide-y divide-gray-50">
                         {alerts.map((alert) => (
-                          <div
-                            key={alert.id}
-                            className="px-5 py-4 border-b border-[rgba(0,0,0,0.06)] last:border-b-0"
-                          >
+                          <div key={alert.id} className="px-6 py-5">
                             <div className="flex items-start gap-3">
-                              {/* Left border indicator */}
+                              {/* Left bar indicator */}
                               <div
-                                className="w-1 self-stretch rounded-full shrink-0"
-                                style={{
-                                  backgroundColor:
-                                    alert.tier === "red"
-                                      ? "var(--color-sacco-red)"
-                                      : alert.tier === "orange"
-                                        ? "var(--color-sacco-amber)"
-                                        : "#E5C54D",
-                                }}
+                                className={`w-1 self-stretch rounded-full shrink-0 ${alertTierBarColor(alert.tier)}`}
                               />
 
                               <div className="flex-1 min-w-0">
-                                {/* Header row */}
-                                <div className="flex items-center gap-2 flex-wrap">
+                                {/* Header */}
+                                <div className="flex items-center gap-2.5 flex-wrap">
                                   <span
-                                    className={`inline-flex items-center rounded-full px-2 py-[2px] text-[11px] font-medium ${alertTierStyle(
-                                      alert.tier
-                                    )}`}
+                                    className={`inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-semibold uppercase ${alertTierClasses(alert.tier)}`}
                                   >
-                                    {alert.tier.toUpperCase()}
+                                    {alert.tier}
                                   </span>
-                                  <span className="text-[13px] font-medium text-[var(--color-sacco-text)]">
+                                  <span className="text-[14px] font-semibold text-[#111827]">
                                     {alert.type}
                                   </span>
+                                  {alert.resolved && (
+                                    <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-semibold bg-green-50 text-green-600">
+                                      Resolved
+                                    </span>
+                                  )}
                                 </div>
 
                                 {/* Description */}
-                                <p className="text-[13px] text-[var(--color-sacco-text-secondary)] mt-1.5 leading-relaxed">
+                                <p className="text-[14px] text-[#6B7280] mt-2 leading-relaxed">
                                   {alert.description}
                                 </p>
 
                                 {/* Auto action */}
-                                <div className="mt-2 flex items-start gap-1.5">
-                                  <span className="text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--color-sacco-text-caption)] shrink-0">
+                                <div className="mt-3 flex items-start gap-2">
+                                  <span className="text-[12px] font-semibold uppercase tracking-wider text-[#9CA3AF] shrink-0 mt-px">
                                     Action:
                                   </span>
-                                  <span className="text-[11px] text-[var(--color-sacco-text-secondary)]">
+                                  <span className="text-[13px] text-[#6B7280] leading-relaxed">
                                     {alert.auto_action_taken}
                                   </span>
                                 </div>
 
-                                {/* Date */}
-                                <p className="text-[11px] text-[var(--color-sacco-text-caption)] mt-2">
-                                  {formatDate(alert.triggered_at)}
-                                </p>
+                                {/* Footer */}
+                                <div className="mt-3 flex items-center justify-between">
+                                  <p className="text-[12px] text-[#9CA3AF]">
+                                    {formatDate(alert.triggered_at)}
+                                  </p>
+                                  <span className="text-[12px] font-mono text-[#9CA3AF]">
+                                    {alert.loan_id}
+                                  </span>
+                                </div>
                               </div>
                             </div>
                           </div>
